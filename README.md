@@ -1,22 +1,20 @@
-<h1 align="center">
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset=".github/assets/banner-light.svg">
   <img alt="Groundcast" src=".github/assets/banner-light.svg" width="440">
 </picture>
-</h1>
-
-<div align="center">
 
 <p><b>Turn your own study materials into podcast-style audio sessions, with every statement grounded in those materials.</b></p>
 
 <p>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/rohanhong/groundcast"></a>
+  <a href="https://github.com/rohanhong/groundcast/releases"><img alt="Release" src="https://img.shields.io/github/v/release/rohanhong/groundcast"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://github.com/rohanhong/groundcast/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/rohanhong/groundcast"></a>
   <a href="https://github.com/rohanhong/groundcast/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rohanhong/groundcast?style=flat"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
-  <a href="https://github.com/rohanhong/groundcast/releases"><img alt="Release" src="https://img.shields.io/github/v/release/rohanhong/groundcast"></a>
   <!-- Reserved badges: uncomment when the service exists.
   <a href="https://github.com/rohanhong/groundcast/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/rohanhong/groundcast/ci.yml?branch=main"></a>
   -->
@@ -159,6 +157,8 @@ in its preferences.
 
 </details>
 
+## 📖 Usage
+
 The same pipeline runs from the command line: `groundcast ingest <files>`
 (or `--url <address>` for a web page; check recognised speech or scanned
 text with `groundcast review <material id>`), then `groundcast session -m <material id> --focus "<what to cover>"` (add
@@ -232,7 +232,7 @@ Issues and pull requests are welcome. Groundcast is a personal project, so its
 scope follows the owner's design; read the [Contributing guide](CONTRIBUTING.md)
 first.
 
-## 🔗 Resources
+## 🙏 Acknowledgements
 
 - [Claude Code](https://github.com/anthropics/claude-code): the default LLM backend, driven in headless mode.
 - [Codex CLI](https://github.com/openai/codex): the optional `codex-cli` LLM backend, driven through `codex exec`.

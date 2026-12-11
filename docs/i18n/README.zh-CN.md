@@ -1,22 +1,20 @@
-<h1 align="center">
+<div align="center">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../../.github/assets/banner-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="../../.github/assets/banner-light.svg">
   <img alt="Groundcast" src="../../.github/assets/banner-light.svg" width="440">
 </picture>
-</h1>
-
-<div align="center">
 
 <p><b>把你自己的学习资料变成播客式音频，每一句陈述都有资料依据。</b></p>
 
 <p>
   <a href="../../LICENSE"><img alt="License" src="https://img.shields.io/github/license/rohanhong/groundcast"></a>
+  <a href="https://github.com/rohanhong/groundcast/releases"><img alt="Release" src="https://img.shields.io/github/v/release/rohanhong/groundcast"></a>
   <a href="https://www.python.org"><img alt="Python" src="https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white"></a>
   <a href="https://github.com/rohanhong/groundcast/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/rohanhong/groundcast"></a>
   <a href="https://github.com/rohanhong/groundcast/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/rohanhong/groundcast?style=flat"></a>
   <a href="https://agents.md"><img alt="AGENTS.md" src="https://img.shields.io/badge/AGENTS.md-ready-24292f"></a>
-  <a href="https://github.com/rohanhong/groundcast/releases"><img alt="Release" src="https://img.shields.io/github/v/release/rohanhong/groundcast"></a>
   <!-- Reserved badges: uncomment when the service exists.
   <a href="https://github.com/rohanhong/groundcast/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/rohanhong/groundcast/ci.yml?branch=main"></a>
   -->
@@ -100,6 +98,8 @@ Groundcast 是一个个人使用的本地 Web 应用，把你手头已有的学�
 
 </details>
 
+## 📖 使用
+
 同一条流水线也可以在命令行运行：先 `groundcast ingest <files>`（网页用 `--url <网址>`；用 `groundcast review <material id>` 核对识别出的语音或扫描文字），再 `groundcast session -m <material id> --focus "<要讲的内容>"`（加上 `--format two_hosts` 即为双主持人，加上 `--recall` 则在结尾加入回忆提问）。用 `groundcast ask <session id> "<问题>"` 就已完成的会话提问，或用 `groundcast quiz <session id>` 打印一套经过核查的测验；用 `groundcast concepts` 查看概念表；用 `groundcast prefs --set speed=1.1` 设置偏好；用 `groundcast feedback <session id> --rating 4 --length too_long` 为会话打分；用 `groundcast suggest` 查看排序的建议。运行 `groundcast --help` 查看全部命令。
 
 ## ⚙️ 配置
@@ -146,7 +146,7 @@ MIT 只覆盖本仓库的代码。下列各模型与程序保留各自的许可�
 
 欢迎提交 issue 和拉取请求。Groundcast 是个人项目，范围以维护者的设计为准；动手前请先阅读[贡献指南](CONTRIBUTING.zh-CN.md)。
 
-## 🔗 相关资源
+## 🙏 致谢
 
 - [Claude Code](https://github.com/anthropics/claude-code)：默认的 LLM 后端，以无界面模式调用。
 - [Codex CLI](https://github.com/openai/codex)：可选的 `codex-cli` LLM 后端，通过 `codex exec` 调用。
