@@ -28,8 +28,8 @@
 
 1. Fork 本仓库并克隆你的 fork。
 2. 配置提交模板：`git config commit.template .gitmessage`。
-3. 从 `main` 创建短期分支，按 `.gitmessage` 的 Branch Naming 一节命名为 `<type>/<scope>/<short-desc>`（例如 `feature/tts/kokoro-render`）；`git-branch-create` 技能可以代为完成。
-4. 按 `.gitmessage` 的格式 `<type>(<scope>): <subject>` 提交，每个提交只做一件事；`git-commit` 技能可以代为起草。
+3. 从 `main` 创建短期分支，按 `.gitmessage` 的 Branch Naming 一节命名为 `<type>/<scope>/<short-desc>`（例如 `feature/tts/kokoro-render`）。
+4. 按 `.gitmessage` 的格式 `<type>(<scope>): <subject>` 提交，每个提交只做一件事。
 5. 推送到你的 fork，向 `main` 发起拉取请求。说明改了什么、为什么改，并关联对应的 issue。
 
 ## 改动规则

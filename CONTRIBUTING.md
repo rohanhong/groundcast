@@ -44,10 +44,9 @@ never in a public issue.
 2. Wire up the commit template: `git config commit.template .gitmessage`.
 3. Create a short-lived branch off `main`, named
    `<type>/<scope>/<short-desc>` per the Branch Naming section of
-   `.gitmessage` (for example `feature/tts/kokoro-render`); the
-   `git-branch-create` skill does this for you.
+   `.gitmessage` (for example `feature/tts/kokoro-render`).
 4. Commit in the `.gitmessage` format, `<type>(<scope>): <subject>`, one
-   logical change per commit; the `git-commit` skill drafts these for you.
+   logical change per commit.
 5. Push to your fork and open a pull request against `main`. Describe what
    changed and why, and link the issue it resolves.
 
