@@ -103,25 +103,27 @@ pnpm-debug.log*
 coverage/
 *.tsbuildinfo
 
-# Java / JVM
+# Java / JVM (the Gradle and Maven wrapper jars are committed on purpose)
 *.class
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
 *.war
 *.ear
 target/
 .gradle/
 hs_err_pid*
 
-# Go
-*.test
+# Go (no *.test or /vendor/: test fixtures and vendored modules are
+# often committed; add them under Project-local when they are not)
 *.prof
-/vendor/
 
 # Rust
 **/*.rs.bk
 
-# C# / .NET (bin/ and obj/ stay unanchored: .NET emits them per project)
-[Bb]in/
+# C# / .NET (obj/ stays unanchored: .NET emits it per project; bin/ is
+# left out because Rails, npm, and many projects commit a bin/ directory,
+# so a .NET project adds [Bb]in/ under Project-local)
 [Oo]bj/
 *.user
 *.suo
@@ -133,7 +135,8 @@ hs_err_pid*
 .bundle/
 /.yardoc/
 
-# PHP
+# PHP (Composer's vendor/ is not listed, see Go; add /vendor/ under
+# Project-local)
 composer.phar
 .phpunit.result.cache
 
