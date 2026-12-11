@@ -32,9 +32,11 @@ which every statement is grounded in those materials.
   `pip install nvidia-cublas-cu12 "nvidia-cudnn-cu12>=9,<10"`); the Piper
   fallback voices: `pip install piper-tts` (GPL; groundcast only runs the
   program); the API backend: `pip install -e ".[api]"`.
-- GPU speech synthesis (the owner's machine: RTX 3070 Laptop, sm_86, driver
-  595.97): `pip install "torch==2.14.1+cu130" --index-url
-  https://download.pytorch.org/whl/cu130`. Re-run it after anything that
+- GPU speech synthesis on an NVIDIA GPU: `groundcast setup --torch <build>`
+  installs a CUDA build of PyTorch listed in `install.toml` (setup picks the
+  default from `nvidia-smi`); by hand, for example `pip install
+  "torch==2.14.1+cu130" --index-url https://download.pytorch.org/whl/cu130`
+  (pick the build the driver supports). Re-run it after anything that
   reinstalls torch from PyPI, which brings back the CPU build.
 - Test: `python -m pytest` (fake LLM backend, silent TTS; no network).
 - Rebuild the brand kit from its tokens and config: `python -m
@@ -74,7 +76,7 @@ which every statement is grounded in those materials.
   is the ground line, with a simpler drawing at 24 px and below), and
   `wordmark.py` the product name and tagline as Fraunces outlines, written
   by `scripts/outline_wordmark.py`. The brand kit in `assets/brand/` (see its
-  README) follows the repo-brand System layout: `brand.tokens.json` holds
+  README) has a fixed layout: `brand.tokens.json` holds
   the colours and `brand.config.json` the elements, exports, copies, and
   contrast pairs, and its `svg/`, `png/`, and `palette/` files are the
   drawing's output (`BRAND_FILES` and the palette), copied as the config
@@ -111,15 +113,14 @@ which every statement is grounded in those materials.
   titles, and shortcuts; `groundcast` stays for the command, the Python
   package, file and folder names, and identifiers such as the data directory.
 - Commits and branching follow `.gitmessage` (see its `Workflow:` and
-  `Adopted:` lines); the `git-*` skills, installed per user, apply it.
-  `.gitmessage` is normative for the repository's commit and merge
-  messages and wins over any skill's reading of it.
+  `Adopted:` lines). `.gitmessage` is normative for the repository's
+  commit and merge messages and wins over any tool's reading of it.
 - `README.md` and `CONTRIBUTING.md` are canonical English; each
   translation (`docs/i18n/<NAME>.<locale>.md`) changes in the same change
-  set. The `repo-docs` skill owns the front-page documents (README,
-  CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, LICENSE, and when needed TERMS,
-  NOTICE, and COPYING), their translations, the header images in
-  `.github/assets/`, and the settings record `.github/settings.yml`.
+  set. The front-page documents (README, CONTRIBUTING, CODE_OF_CONDUCT,
+  SECURITY, LICENSE, and when needed TERMS, NOTICE, and COPYING), their
+  translations, the header images in `.github/assets/`, and the settings
+  record `.github/settings.yml` form one set and change together.
   README files may use emoji; README and CONTRIBUTING files and their
   translations may use non-English text.
 - `.github/settings.yml` records the GitHub "About" panel (description,
@@ -137,7 +138,6 @@ which every statement is grounded in those materials.
   thin adapter that imports it, never a copy; `CLAUDE.md` holds only the
   `@AGENTS.md` import.
 - `.agents/skills/<name>/SKILL.md`: project-specific skills, when the
-  project has any (it has none now). General skills, such as the `git-*`
-  and `repo-*` skills, are installed per user, not here. A tool that reads
-  skills only from its own directory gets a relative link,
+  project has any (it has none now). A tool that reads skills only from
+  its own directory gets a relative link,
   `.<tool>/skills -> ../.agents/skills`.

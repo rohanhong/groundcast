@@ -2,7 +2,7 @@
 #  Git Commit Message Template
 #  Project: <Project Name>
 #  Usage: Loaded by `git commit` once commit.template points
-#         here. Wire it up with the `repo-init` skill, or manually:
+#         here. Wire it up with:
 #         git config commit.template .gitmessage
 # ============================================================
 #
@@ -103,9 +103,9 @@
 #
 #   When the `Workflow:` line is absent or holds an
 #   unrecognized value (including `<not recorded>`), tooling
-#   assumes `git-flow` (the strictest variant); `git-commit`
-#   and `repo-init` also ask which one applies and offer to
-#   record the answer here so the question does not return.
+#   assumes `git-flow` (the strictest variant) and may ask
+#   which one applies, then record the answer here so the
+#   question does not return.
 #   Tooling must not guess from history shape: a squash-merged
 #   PR flow and a direct-commit trunk produce the same linear
 #   topology.
@@ -173,7 +173,7 @@
 #               titles already carry the necessary context.
 #
 #   Record the adopted variant on the line below once decided
-#   (`repo-init` maintains it; tooling reads it):
+#   (tooling reads it):
 #   Adopted: Variant B
 #
 # ------------------------------------------------------------

@@ -47,9 +47,9 @@ Checked on 2026-10-12 from the Hugging Face API records
 counts are from the paper (Table 3) or the API; file sizes are the weight
 files in the repositories.
 
-| Checkpoint | Backbone | Parameters | Weights on the Hub | Licence | Max input in reference code | Paper result (mean BAcc, LLM-AggreFact test, Table 2) | Fits RTX 3070 8 GB |
+| Checkpoint | Backbone | Parameters | Weights on the Hub | Licence | Max input in reference code | Paper result (mean BAcc, LLM-AggreFact test, Table 2) | Fits an 8 GB GPU |
 |---|---|---|---|---|---|---|---|
-| lytang/MiniCheck-Flan-T5-Large (revision 96eafd01cee2d16cf81aaa2fb226b14f422a37b3) | google/flan-t5-large (Apache-2.0) | 770M (card: 0.8B) | pytorch_model.bin, 3.13 GB (fp32) | MIT (API license tag and card front matter) | 2048 tokens; document chunks of about 500 whitespace words | 74.7 (GPT-4: 75.3) | Yes: about 1.6 GB in bf16, which sm_86 supports |
+| lytang/MiniCheck-Flan-T5-Large (revision 96eafd01cee2d16cf81aaa2fb226b14f422a37b3) | google/flan-t5-large (Apache-2.0) | 770M (card: 0.8B) | pytorch_model.bin, 3.13 GB (fp32) | MIT (API license tag and card front matter) | 2048 tokens; document chunks of about 500 whitespace words | 74.7 (GPT-4: 75.3) | Yes: about 1.6 GB in bf16, which Ampere (sm_80) and newer GPUs support |
 | lytang/MiniCheck-RoBERTa-Large (revision 74c8919647e61ed0f71bc177d94f10930f090068) | AlignScore RoBERTa-large (MIT) | 355M (card: 0.4B) | pytorch_model.bin, 1.42 GB (fp32) | MIT | 512 tokens; chunks of about 400 tokens | 72.7 | Yes, but the 512-token limit leaves little room per chunk |
 | lytang/MiniCheck-DeBERTa-v3-Large (revision 2f2d01a54fa022a7ffadb76260e1ea8bc88c82bb) | microsoft/deberta-v3-large (MIT) | 355M per paper (card: 0.4B) | pytorch_model.bin, 1.74 GB (fp32) | MIT | 2048 tokens; chunks of about 400 tokens | 72.6 | Yes |
 | bespokelabs/Bespoke-MiniCheck-7B (revision 1ed7786bcda3fa1dc35f7c4ed9e3f36b785d33b8) | internlm/internlm2_5-7b-chat (licence: other) | 7.74B (BF16, API) | 4 safetensors shards, 15.5 GB (bf16) | CC BY-NC 4.0 (License.md and card; the API record has no license tag) | 32768 tokens; chunk default 32768 minus 300 | Not in the paper (released later) | No: weights alone are about 15.5 GB; would need untested 4-bit quantization, and the reference code runs it through vLLM |

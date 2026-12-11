@@ -366,7 +366,7 @@ BRAND_FILES: dict[str, Callable[[], str]] = {
 
 
 def element_path(element: str, rendition: str) -> str:
-    """The path of one element in one rendition, by the repo-brand naming grammar."""
+    """The path of one element in one rendition, by the brand kit's naming grammar."""
     name = "favicon.svg" if element == "favicon" else f"{element}-{rendition}.svg"
     return f"{BRAND_DIR}/svg/{ELEMENT_DIRS[element]}/{name}"
 

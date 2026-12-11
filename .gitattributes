@@ -377,8 +377,7 @@ skills          symlink=dir
 # Archive export: the canonical AGENTS.md and .agents/, plus the root
 # instruction files and project-level directories of mainstream AI agent
 # tools. Listing absent paths is harmless. Add a tool not listed here when
-# adding its adapter; repo-init reports adapter links whose top directory
-# is missing. Keep the trailing slash on directories: `dir/` patterns
+# adding its adapter. Keep the trailing slash on directories: `dir/` patterns
 # match directory paths only. Cline reads workspace rules from either a
 # `.clinerules/` or a `.cline/rules/` directory, so both top directories
 # are listed. The root instruction file names carry no leading slash, so
