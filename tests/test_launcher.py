@@ -91,10 +91,11 @@ def test_health_tells_groundcast_from_other_programs(settings: Settings) -> None
 
 
 def test_generated_images_match_the_drawing() -> None:
-    from groundcast.icon import BRAND_FILES
+    from groundcast.icon import brand_files, check_brand
 
     root = Path(__file__).resolve().parent.parent
-    for name, make in BRAND_FILES.items():
+    assert check_brand(root) == []
+    for name, make in brand_files(root).items():
         path = root / name
         assert path.is_file() and path.read_text(encoding="utf-8") == make(), f"run python -m groundcast.icon ({name})"
 

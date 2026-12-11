@@ -11,17 +11,22 @@ times per pixel, so the two outputs match without any binary icon in the
 repository. The wordmark is the product name set in Fraunces, kept as
 outlines in groundcast.wordmark, so it looks the same on every machine.
 
-BRAND_FILES lists every committed file drawn here (assets/brand/, the web app's
-icons, the README banners), and RASTER_FILES the PNG renders of some of
-them; `python -m groundcast.icon` rewrites both, and tests keep them the
-same. Icon files carry `digest()` in their names, and
-the page links the favicon with it, so a changed drawing is never shown from
-an old cached copy.
+The colours come from assets/brand/brand.tokens.json. The build resolves them
+into a palette, which it copies into the package as brand_palette.json, the
+only brand file read at run time. BRAND_FILES lists the drawn files of the
+brand kit, and RASTER_FILES the PNG renders of some of them;
+assets/brand/brand.config.json lists the elements and renditions the kit
+must hold and the copies made elsewhere (the web app's icons, the README
+banners). `python -m groundcast.icon` checks the tokens and the config,
+then rewrites every output, and tests keep them the same. Icon files carry
+`digest()` in their names, and the page links the favicon with it, so a
+changed drawing is never shown from an old cached copy.
 """
 
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import struct
 import sys
@@ -37,9 +42,6 @@ from groundcast.wordmark import NAME, TAGLINE
 CORNER = 0.225  # corner radius of the rounded square
 CENTRE = (0.5, 0.5)
 GAP = 40.0  # degrees: the G's opening, from straight right towards the top
-TILE = "#0e3b3a"
-CREAM = "#fff4e0"
-AMBER = "#f0a23b"
 
 
 @dataclass(frozen=True)
@@ -62,10 +64,21 @@ class Ground:
     muted: str  # the tagline
 
 
-GROUNDS = {
-    "light": Ground(mark="#0e3b3a", bar="#d98a1e", text="#0e3b3a", muted="#5b6d6a"),
-    "dark": Ground(mark=CREAM, bar=AMBER, text=CREAM, muted="#a9b8b4"),
-}
+PALETTE_FILE = Path(__file__).with_name("brand_palette.json")  # a copy of assets/brand/palette/palette.json
+
+TILE = TILE_MARK = TILE_BAR = ""  # the tile, and the rings, source, and crossbar on it
+GROUNDS: dict[str, Ground] = {}  # the mark and text colours for a light or dark ground
+
+
+def use_palette(palette: dict) -> None:
+    """Draw with the colours of a resolved palette (as brand_palette() returns it)."""
+    global TILE, TILE_MARK, TILE_BAR
+    TILE, TILE_MARK, TILE_BAR = palette["tile"]["ground"], palette["tile"]["mark"], palette["tile"]["bar"]
+    GROUNDS.clear()
+    GROUNDS.update({ground: Ground(**palette[ground]) for ground in ("light", "dark")})
+
+
+use_palette(json.loads(PALETTE_FILE.read_text(encoding="utf-8")))
 
 SAMPLES = 4  # per pixel side
 ICO_SIZES = (16, 20, 24, 32, 40, 48, 64, 128, 256)  # window icon sizes at 100 to 200 % scaling
@@ -112,13 +125,13 @@ def render(size: int) -> np.ndarray:
         (sx, sy), (ex, ey) = ring_ends(radius)
         to_ends = np.minimum(np.hypot(x - sx, y - sy), np.hypot(x - ex, y - ey))
         d = np.where(angle <= 360.0 - GAP, np.abs(np.hypot(dx, dy) - radius), to_ends)
-        rgb = _paint(rgb, _rgb(CREAM), opacity * (d <= width / 2))
+        rgb = _paint(rgb, _rgb(TILE_MARK), opacity * (d <= width / 2))
 
     length = g.rings[0][0]
     t = np.clip((x - cx) / length, 0.0, 1.0)
     bar = np.hypot(x - (cx + t * length), y - cy) <= g.bar / 2
-    rgb = _paint(rgb, _rgb(AMBER), bar.astype(np.float32))
-    rgb = _paint(rgb, _rgb(CREAM), (np.hypot(dx, dy) <= g.source).astype(np.float32))
+    rgb = _paint(rgb, _rgb(TILE_BAR), bar.astype(np.float32))
+    rgb = _paint(rgb, _rgb(TILE_MARK), (np.hypot(dx, dy) <= g.source).astype(np.float32))
 
     # The rounded square cuts it out.
     qx = np.maximum(np.abs(x - 0.5) - (0.5 - CORNER), 0.0)
@@ -160,7 +173,7 @@ def _glyph(g: Geometry, mark: str, bar: str) -> str:
 
 def _tile(g: Geometry) -> str:
     box = _n(1)
-    return f'<rect width="{box}" height="{box}" rx="{_n(CORNER)}" fill="{TILE}"/>' + _glyph(g, CREAM, AMBER)
+    return f'<rect width="{box}" height="{box}" rx="{_n(CORNER)}" fill="{TILE}"/>' + _glyph(g, TILE_MARK, TILE_BAR)
 
 
 def _place(content: str, x: float, y: float, side: float) -> str:
@@ -324,7 +337,17 @@ def write_icons(folder: Path) -> dict[str, Path]:
     return out
 
 
-# Committed files drawn here, by path from the repository root.
+# The brand kit
+
+BRAND_DIR = "assets/brand"
+TOKENS_FILE = f"{BRAND_DIR}/brand.tokens.json"
+CONFIG_FILE = f"{BRAND_DIR}/brand.config.json"
+PALETTE_JSON = "palette/palette.json"  # in BRAND_DIR
+PALETTE_README = "palette/README.md"
+ELEMENT_DIRS = {"mark": "mark", "wordmark": "wordmark", "lockup-horizontal": "lockup", "lockup-stacked": "lockup",
+                "app-icon": "icon", "favicon": "icon", "banner": "banner", "social-preview": "social"}  # fmt: skip
+
+# The drawn files of the brand kit, by path from the repository root; brand.config.json lists the same set.
 BRAND_FILES: dict[str, Callable[[], str]] = {
     "assets/brand/svg/mark/mark-light.svg": lambda: glyph("light"),
     "assets/brand/svg/mark/mark-dark.svg": lambda: glyph("dark"),
@@ -339,24 +362,149 @@ BRAND_FILES: dict[str, Callable[[], str]] = {
     "assets/brand/svg/banner/banner-light.svg": lambda: banner("light"),
     "assets/brand/svg/banner/banner-dark.svg": lambda: banner("dark"),
     "assets/brand/svg/social/social-preview-dark.svg": social_preview,
-    "src/groundcast/web/static/favicon.svg": lambda: svg(small=True),
-    "src/groundcast/web/static/logo.svg": svg,
-    "src/groundcast/web/static/wordmark.svg": lambda: wordmark("light"),
-    ".github/assets/banner-light.svg": lambda: banner("light"),
-    ".github/assets/banner-dark.svg": lambda: banner("dark"),
 }
 
 
-def write_brand_files(root: Path) -> list[Path]:
-    """Rewrite the files in BRAND_FILES under root that differ from the drawing; return those written."""
-    written = []
-    for name, make in BRAND_FILES.items():
-        path, text = root / name, make()
-        if not path.is_file() or path.read_text(encoding="utf-8") != text:
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8", newline="\n")
-            written.append(path)
-    return written
+def element_path(element: str, rendition: str) -> str:
+    """The path of one element in one rendition, by the repo-brand naming grammar."""
+    name = "favicon.svg" if element == "favicon" else f"{element}-{rendition}.svg"
+    return f"{BRAND_DIR}/svg/{ELEMENT_DIRS[element]}/{name}"
+
+
+def _load(root: Path, name: str) -> dict:
+    return json.loads((root / name).read_text(encoding="utf-8"))
+
+
+def _colour_tokens(tokens: dict) -> dict[str, dict]:
+    """Every colour token, by its dotted path, with aliases still unresolved."""
+    out: dict[str, dict] = {}
+
+    def walk(node: dict, path: str) -> None:
+        for key, value in node.items():
+            if key.startswith("$") or not isinstance(value, dict):
+                continue
+            if "$value" in value:
+                out[f"{path}.{key}"] = value
+            else:
+                walk(value, f"{path}.{key}")
+
+    walk(tokens["color"], "color")
+    return out
+
+
+def resolve_colours(tokens: dict) -> tuple[dict[str, str], list[str]]:
+    """The hex value of every colour token by dotted path, aliases followed, and the problems found."""
+    raw, problems, out = _colour_tokens(tokens), [], {}
+
+    def value(path: str, seen: tuple[str, ...] = ()) -> str | None:
+        if path in out:
+            return out[path]
+        token = raw.get(path)
+        if token is None or path in seen:
+            problems.append(f"colour token {path}: {'circular alias' if token else 'not defined'}")
+            return None
+        v = token["$value"]
+        if isinstance(v, str):
+            resolved = value(v.strip("{}"), (*seen, path)) if v.startswith("{") else None
+        else:
+            resolved = v["hex"].lower()
+            from_hex = [round(int(resolved[i : i + 2], 16) / 255, 4) for i in (1, 3, 5)]
+            if from_hex != [round(c, 4) for c in v["components"]]:
+                problems.append(f"colour token {path}: components do not match {resolved}")
+        if resolved:
+            out[path] = resolved
+        return resolved
+
+    for path in raw:
+        value(path)
+    return out, problems
+
+
+def brand_palette(colours: dict[str, str]) -> dict:
+    """The resolved palette the drawing uses (see use_palette)."""
+    return {group: {key: colours[f"color.{group}.{key}"] for key in keys} for group, keys in
+            (("tile", ("ground", "mark", "bar")), ("light", ("mark", "bar", "text", "muted")),
+             ("dark", ("mark", "bar", "text", "muted")), ("ground", ("light", "dark")))}  # fmt: skip
+
+
+def contrast(a: str, b: str) -> float:
+    """The WCAG 2.x contrast ratio of two hex colours."""
+
+    def luminance(h: str) -> float:
+        c = [int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = (x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c)
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    hi, lo = sorted((luminance(a), luminance(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def _pairs(config: dict, colours: dict[str, str]) -> list[tuple[str, str, float, float]]:
+    """The configured contrast pairs: foreground path, background path, ratio, and minimum (0: reported only)."""
+    out = []
+    for pair in config["contrast"]:
+        fg, bg = pair["foreground"].strip("{}"), pair["background"].strip("{}")
+        if fg in colours and bg in colours:
+            out.append((fg, bg, contrast(colours[fg], colours[bg]), float(pair["min"])))
+    return out
+
+
+def check_brand(root: Path) -> list[str]:
+    """What keeps the build from running: the config against BRAND_FILES and RASTER_FILES, the tokens, and the
+    contrast pairs. An empty list means the kit can be built."""
+    tokens, config = _load(root, TOKENS_FILE), _load(root, CONFIG_FILE)
+    colours, problems = resolve_colours(tokens)
+    for path in ("color.tile.ground", "color.tile.mark", "color.tile.bar", "color.ground.light", "color.ground.dark",
+                 *(f"color.{g}.{k}" for g in ("light", "dark") for k in ("mark", "bar", "text", "muted"))):  # fmt: skip
+        if path not in colours:
+            problems.append(f"colour token {path}: missing, the drawing needs it")
+    configured = {element_path(e, r) for e, renditions in config["elements"].items() for r in renditions}
+    problems += [f"{p}: in {CONFIG_FILE}, not drawn by groundcast.icon" for p in sorted(configured - set(BRAND_FILES))]
+    problems += [f"{p}: drawn but not listed in {CONFIG_FILE}" for p in sorted(BRAND_FILES.keys() - configured)]
+    dirs = {p[len(BRAND_DIR) + 1 :].rsplit("/", 1)[0] for p in BRAND_FILES}
+    export = config["export"]
+    for kind in ("png", "pdf"):
+        problems += [f"{d}: no export.{kind} rule in {CONFIG_FILE}" for d in sorted(dirs - export[kind].keys())]
+    if any(v not in ([], ["native"]) for v in export["png"].values()):
+        problems.append('export.png: this build renders only "native" PNGs; list no widths')
+    if any(v != "skip" for v in export["pdf"].values()) or export["ico"]:
+        problems.append("export.pdf and export.ico: this build writes no PDF or ICO; use skip and {}")
+    native = {f"{BRAND_DIR}/{p[len(BRAND_DIR) + 1 :].replace('svg/', 'png/', 1)[:-4]}.png": p for p in BRAND_FILES
+              if export["png"].get(p[len(BRAND_DIR) + 1 :].rsplit("/", 1)[0]) == ["native"]}  # fmt: skip
+    if native != RASTER_FILES:
+        problems.append(f'export.png: the "native" renders {sorted(native)} differ from RASTER_FILES')
+    outputs = {p[len(BRAND_DIR) + 1 :] for p in BRAND_FILES} | {PALETTE_JSON}
+    problems += [f"export.copies: {s} is not an output of the build" for s in export["copies"] if s not in outputs]
+    for fg, bg, ratio, minimum in _pairs(config, colours):
+        if ratio < minimum:
+            problems.append(f"contrast: {fg} on {bg} is {ratio:.2f}:1, under {minimum:g}:1")
+    return problems
+
+
+def _palette_readme(config: dict, colours: dict[str, str]) -> str:
+    lines = ["# Groundcast palette", "", "Generated from `../brand.tokens.json` by `python -m groundcast.icon`; do not",
+             "edit. `palette.json` holds the resolved colours the drawing uses.", "", "## Colours", "",
+             "| Token | Hex |", "| --- | --- |"]  # fmt: skip
+    lines += [f"| `{path}` | `{hex_value}` |" for path, hex_value in colours.items()]
+    lines += ["", "## Contrast", "", "WCAG 2.x ratios of the pairs in `../brand.config.json`; a pair whose minimum",
+              "is 0 in the config is reported, not enforced (see its token's description).", "",
+              "| Foreground | Background | Ratio | Minimum |", "| --- | --- | --- | --- |"]  # fmt: skip
+    lines += [f"| `{fg}` | `{bg}` | {ratio:.2f}:1 | {f'{minimum:g}:1' if minimum else 'reported'} |"
+              for fg, bg, ratio, minimum in _pairs(config, colours)]  # fmt: skip
+    return "\n".join(lines) + "\n"
+
+
+def brand_files(root: Path) -> dict[str, Callable[[], str]]:
+    """Every committed text file the build writes, by path from the repository root: BRAND_FILES, the palette,
+    and the copies brand.config.json names."""
+    config = _load(root, CONFIG_FILE)
+    colours, _ = resolve_colours(_load(root, TOKENS_FILE))
+    files = dict(BRAND_FILES)
+    files[f"{BRAND_DIR}/{PALETTE_JSON}"] = lambda: json.dumps(brand_palette(colours), indent=2) + "\n"
+    files[f"{BRAND_DIR}/{PALETTE_README}"] = lambda: _palette_readme(config, colours)
+    for source, target in config["export"]["copies"].items():
+        files[target] = files[f"{BRAND_DIR}/{source}"]
+    return files
 
 
 # Committed PNG renders of files in BRAND_FILES, for places that take no SVG (GitHub's social preview).
@@ -393,10 +541,10 @@ def _with_text(data: bytes, keyword: bytes, value: bytes) -> bytes:
     return data[:end] + entry + data[end:]
 
 
-def write_raster_files(root: Path) -> tuple[list[Path], list[Path]]:
-    """Render the files in RASTER_FILES under root whose recorded source differs; return those written and
+def render_raster_files(root: Path) -> tuple[dict[Path, bytes], list[Path]]:
+    """Render the files in RASTER_FILES under root whose recorded source differs; return them by path, and
     those left stale because resvg-py is not installed."""
-    written, stale = [], []
+    rendered, stale = {}, []
     for name, source in RASTER_FILES.items():
         path, sha = root / name, source_sha256(name)
         if path.is_file() and png_text(path.read_bytes()).get(SOURCE_KEY) == sha.encode("ascii"):
@@ -407,8 +555,29 @@ def write_raster_files(root: Path) -> tuple[list[Path], list[Path]]:
             stale.append(path)
             continue
         data = resvg_py.svg_to_bytes(svg_string=BRAND_FILES[source](), skip_system_fonts=True)
+        rendered[path] = _with_text(data, SOURCE_KEY, sha.encode("ascii"))
+    return rendered, stale
+
+
+def build(root: Path) -> tuple[list[Path], list[Path]]:
+    """Check the kit, then rewrite every output under root that differs; return those written and the renders
+    left stale. Draws with the colours of the tokens, so one run follows a token change. Everything is
+    drawn before the first file is written, so a failed step leaves the previous outputs intact."""
+    problems = check_brand(root)
+    if problems:
+        raise ValueError("\n".join(problems))
+    use_palette(brand_palette(resolve_colours(_load(root, TOKENS_FILE))[0]))
+    texts = {root / name: make() for name, make in brand_files(root).items()}
+    rendered, stale = render_raster_files(root)
+    written = []
+    for path, text in texts.items():
+        if not path.is_file() or path.read_text(encoding="utf-8") != text:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8", newline="\n")
+            written.append(path)
+    for path, data in rendered.items():
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(_with_text(data, SOURCE_KEY, sha.encode("ascii")))
+        path.write_bytes(data)
         written.append(path)
     return written, stale
 
@@ -416,8 +585,12 @@ def write_raster_files(root: Path) -> tuple[list[Path], list[Path]]:
 if __name__ == "__main__":
     # python -m groundcast.icon [repository root, default: the current directory]
     root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
-    rendered, stale = write_raster_files(root)
-    for path in write_brand_files(root) + rendered:
+    try:
+        written, stale = build(root)
+    except ValueError as e:
+        print(f"brand kit not built:\n{e}", file=sys.stderr)
+        sys.exit(1)
+    for path in written:
         print(f"wrote {path}")
     for path in stale:
         print(f"not rendered, install resvg-py (the dev extra): {path}", file=sys.stderr)

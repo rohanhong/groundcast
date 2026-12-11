@@ -1,0 +1,127 @@
+{
+  "meta": {
+    "name": "groundcast",
+    "display_name": "Groundcast",
+    "wordmark": "Groundcast",
+    "tagline": "Study audio, grounded in your materials",
+    "file_prefix": ""
+  },
+  "level": "system",
+  "elements": {
+    "mark": [
+      "light",
+      "dark"
+    ],
+    "wordmark": [
+      "light",
+      "dark"
+    ],
+    "lockup-horizontal": [
+      "light",
+      "dark"
+    ],
+    "lockup-stacked": [
+      "light",
+      "dark"
+    ],
+    "app-icon": [
+      "light"
+    ],
+    "favicon": [
+      "adaptive"
+    ],
+    "banner": [
+      "light",
+      "dark"
+    ],
+    "social-preview": [
+      "dark"
+    ]
+  },
+  "export": {
+    "png": {
+      "svg/mark": [],
+      "svg/wordmark": [],
+      "svg/lockup": [],
+      "svg/icon": [],
+      "svg/banner": [],
+      "svg/social": [
+        "native"
+      ]
+    },
+    "pdf": {
+      "svg/mark": "skip",
+      "svg/wordmark": "skip",
+      "svg/lockup": "skip",
+      "svg/icon": "skip",
+      "svg/banner": "skip",
+      "svg/social": "skip"
+    },
+    "ico": {},
+    "copies": {
+      "svg/icon/favicon.svg": "src/groundcast/web/static/favicon.svg",
+      "svg/icon/app-icon-light.svg": "src/groundcast/web/static/logo.svg",
+      "svg/wordmark/wordmark-light.svg": "src/groundcast/web/static/wordmark.svg",
+      "svg/banner/banner-light.svg": ".github/assets/banner-light.svg",
+      "svg/banner/banner-dark.svg": ".github/assets/banner-dark.svg",
+      "palette/palette.json": "src/groundcast/brand_palette.json"
+    }
+  },
+  "contrast": [
+    {
+      "foreground": "{color.light.mark}",
+      "background": "{color.ground.light}",
+      "min": 3
+    },
+    {
+      "foreground": "{color.light.text}",
+      "background": "{color.ground.light}",
+      "min": 3
+    },
+    {
+      "foreground": "{color.light.muted}",
+      "background": "{color.ground.light}",
+      "min": 4.5
+    },
+    {
+      "foreground": "{color.light.bar}",
+      "background": "{color.ground.light}",
+      "min": 0
+    },
+    {
+      "foreground": "{color.dark.mark}",
+      "background": "{color.ground.dark}",
+      "min": 3
+    },
+    {
+      "foreground": "{color.dark.text}",
+      "background": "{color.ground.dark}",
+      "min": 3
+    },
+    {
+      "foreground": "{color.dark.muted}",
+      "background": "{color.ground.dark}",
+      "min": 4.5
+    },
+    {
+      "foreground": "{color.dark.bar}",
+      "background": "{color.ground.dark}",
+      "min": 3
+    },
+    {
+      "foreground": "{color.tile.mark}",
+      "background": "{color.tile.ground}",
+      "min": 3
+    },
+    {
+      "foreground": "{color.tile.bar}",
+      "background": "{color.tile.ground}",
+      "min": 3
+    },
+    {
+      "foreground": "{color.dark.muted}",
+      "background": "{color.tile.ground}",
+      "min": 4.5
+    }
+  ]
+}

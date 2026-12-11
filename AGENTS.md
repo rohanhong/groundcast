@@ -37,6 +37,9 @@ which every statement is grounded in those materials.
   https://download.pytorch.org/whl/cu130`. Re-run it after anything that
   reinstalls torch from PyPI, which brings back the CPU build.
 - Test: `python -m pytest` (fake LLM backend, silent TTS; no network).
+- Rebuild the brand kit from its tokens and config: `python -m
+  groundcast.icon` (checks the kit, then rewrites `assets/brand/` and its
+  copies; see `assets/brand/README.md`).
 - Run the app: `groundcast serve` (http://127.0.0.1:8765/); other commands:
   `groundcast --help`.
 - Verifier baseline: `groundcast eval --runs 3` (calls the configured LLM
@@ -71,20 +74,24 @@ which every statement is grounded in those materials.
   is the ground line, with a simpler drawing at 24 px and below), and
   `wordmark.py` the product name and tagline as Fraunces outlines, written
   by `scripts/outline_wordmark.py`. The brand kit in `assets/brand/` (see its
-  README; its `svg/` and `png/` trees follow the repo-brand layout),
-  `web/static/favicon.svg`, `logo.svg`, and `wordmark.svg`, and the README
-  banners in `.github/assets/` are its output, listed in `BRAND_FILES`, and
-  the shortcut icons are rendered from it at install time. The tracked
-  binary images are `assets/brand/png/social/social-preview-dark.png`
-  (listed in `RASTER_FILES`), rendered with resvg-py from its SVG and
-  carrying that SVG's SHA-256, and the README demo recordings in
-  `assets/demo/` (see its README), which `scripts/record_demo.py`
-  records from the live app as `olm-session.toml` there describes, with
-  a real LLM run. After changing the drawing, run `python -m
-  groundcast.icon` to rewrite the drawn files (tests compare them). The
-  page links the favicon and logo with the drawing's digest, and on
-  Windows the launcher sets the .ico on the app windows, since the browser
-  would show its cached, stretched favicon there.
+  README) follows the repo-brand System layout: `brand.tokens.json` holds
+  the colours and `brand.config.json` the elements, exports, copies, and
+  contrast pairs, and its `svg/`, `png/`, and `palette/` files are the
+  drawing's output (`BRAND_FILES` and the palette), copied as the config
+  says to `web/static/favicon.svg`, `logo.svg`, and `wordmark.svg`, the
+  README banners in `.github/assets/`, and `brand_palette.json`, the only
+  brand file read at run time. The shortcut icons are rendered from the
+  drawing at install time. The tracked binary images are
+  `assets/brand/png/social/social-preview-dark.png` (listed in
+  `RASTER_FILES`), rendered with resvg-py from its SVG and carrying that
+  SVG's SHA-256, and the README demo recordings in `assets/demo/` (see its
+  README), which `scripts/record_demo.py` records from the live app as
+  `olm-session.toml` there describes, with a real LLM run. After changing
+  the drawing, the tokens, or the config, run `python -m groundcast.icon`
+  to rewrite the drawn files (tests compare them). The page links the
+  favicon and logo with the drawing's digest, and on Windows the launcher
+  sets the .ico on the app windows, since the browser would show its
+  cached, stretched favicon there.
 - Prompts live in `src/groundcast/prompts/*.md`; `rubric.md` is shared by
   the Writer, reviser, and Editor prompts; `dialogue.md` and `recall.md` are
   added to the Writer prompt for two-host sessions and recall prompts.

@@ -42,7 +42,7 @@ groundcast = "groundcast.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-groundcast = ["prompts/*.md", "web/static/*", "install.toml"]
+groundcast = ["prompts/*.md", "web/static/*", "install.toml", "brand_palette.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

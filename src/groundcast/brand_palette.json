@@ -1,0 +1,23 @@
+{
+  "tile": {
+    "ground": "#0e3b3a",
+    "mark": "#fff4e0",
+    "bar": "#f0a23b"
+  },
+  "light": {
+    "mark": "#0e3b3a",
+    "bar": "#d98a1e",
+    "text": "#0e3b3a",
+    "muted": "#5b6d6a"
+  },
+  "dark": {
+    "mark": "#fff4e0",
+    "bar": "#f0a23b",
+    "text": "#fff4e0",
+    "muted": "#a9b8b4"
+  },
+  "ground": {
+    "light": "#ffffff",
+    "dark": "#0d1117"
+  }
+}

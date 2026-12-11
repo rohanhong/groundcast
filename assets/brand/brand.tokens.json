@@ -1,0 +1,225 @@
+{
+  "$description": "Groundcast brand design tokens in the Design Tokens Format Module 2025.10 (https://www.designtokens.org/TR/2025.10/format/). The source of every brand colour: python -m groundcast.icon draws assets/brand/ from them. Light and dark name the ground a value is used on.",
+  "color": {
+    "$type": "color",
+    "brand": {
+      "teal": {
+        "$description": "The tile; the mark and name on light grounds.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0549,
+            0.2314,
+            0.2275
+          ],
+          "hex": "#0e3b3a"
+        }
+      },
+      "cream": {
+        "$description": "Rings and source on the tile; the mark and name on dark grounds.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            0.9569,
+            0.8784
+          ],
+          "hex": "#fff4e0"
+        }
+      },
+      "amber": {
+        "$description": "The crossbar on the tile and on dark grounds; the card's ground line.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9412,
+            0.6353,
+            0.2314
+          ],
+          "hex": "#f0a23b"
+        }
+      },
+      "amber-on-light": {
+        "$description": "The crossbar on light grounds. 2.8:1 on white, under the 3:1 graphics minimum: an accent the G does not need to be read, so the contrast check reports it without enforcing it.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.851,
+            0.5412,
+            0.1176
+          ],
+          "hex": "#d98a1e"
+        }
+      },
+      "muted-on-light": {
+        "$description": "The tagline on light grounds.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3569,
+            0.4275,
+            0.4157
+          ],
+          "hex": "#5b6d6a"
+        }
+      },
+      "muted-on-dark": {
+        "$description": "The tagline on dark grounds.",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6627,
+            0.7216,
+            0.7059
+          ],
+          "hex": "#a9b8b4"
+        }
+      }
+    },
+    "ground": {
+      "light": {
+        "$description": "Reference light ground for the contrast check (GitHub light).",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff"
+        }
+      },
+      "dark": {
+        "$description": "Reference dark ground for the contrast check (GitHub dark default).",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.051,
+            0.0667,
+            0.0902
+          ],
+          "hex": "#0d1117"
+        }
+      }
+    },
+    "tile": {
+      "ground": {
+        "$description": "The icon's rounded square.",
+        "$value": "{color.brand.teal}"
+      },
+      "mark": {
+        "$description": "Rings and source on the tile.",
+        "$value": "{color.brand.cream}"
+      },
+      "bar": {
+        "$description": "The crossbar on the tile.",
+        "$value": "{color.brand.amber}"
+      }
+    },
+    "light": {
+      "mark": {
+        "$description": "Rings and source on a light ground.",
+        "$value": "{color.brand.teal}"
+      },
+      "bar": {
+        "$description": "The crossbar on a light ground.",
+        "$value": "{color.brand.amber-on-light}"
+      },
+      "text": {
+        "$description": "The name on a light ground.",
+        "$value": "{color.brand.teal}"
+      },
+      "muted": {
+        "$description": "The tagline on a light ground.",
+        "$value": "{color.brand.muted-on-light}"
+      }
+    },
+    "dark": {
+      "mark": {
+        "$description": "Rings and source on a dark ground.",
+        "$value": "{color.brand.cream}"
+      },
+      "bar": {
+        "$description": "The crossbar on a dark ground.",
+        "$value": "{color.brand.amber}"
+      },
+      "text": {
+        "$description": "The name on a dark ground.",
+        "$value": "{color.brand.cream}"
+      },
+      "muted": {
+        "$description": "The tagline on a dark ground.",
+        "$value": "{color.brand.muted-on-dark}"
+      }
+    }
+  },
+  "font": {
+    "wordmark": {
+      "family": {
+        "$type": "fontFamily",
+        "$description": "The name; artwork is outlined in src/groundcast/wordmark.py, so this records the source only (opsz 72, SOFT 0, WONK 0, tracking -1 %).",
+        "$value": [
+          "Fraunces",
+          "serif"
+        ]
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 600
+      }
+    },
+    "tagline": {
+      "family": {
+        "$type": "fontFamily",
+        "$description": "The tagline, outlined like the name (opsz 24).",
+        "$value": [
+          "Fraunces",
+          "serif"
+        ]
+      },
+      "weight": {
+        "$type": "fontWeight",
+        "$value": 400
+      }
+    }
+  },
+  "size": {
+    "clear-space": {
+      "$type": "number",
+      "$description": "Free space on every side of the icon and the lockups, as a fraction of the icon height (the height of a capital, for the wordmark alone).",
+      "$value": 0.5
+    },
+    "small-drawing-max": {
+      "$type": "dimension",
+      "$description": "Icons this size and below use the small drawing (one ring, a larger source).",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "min": {
+      "$type": "dimension",
+      "mark": {
+        "$description": "Height of the icon.",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        }
+      },
+      "lockup-horizontal": {
+        "$description": "Width of the horizontal lockup.",
+        "$value": {
+          "value": 120,
+          "unit": "px"
+        }
+      },
+      "wordmark": {
+        "$description": "Width of the wordmark.",
+        "$value": {
+          "value": 80,
+          "unit": "px"
+        }
+      }
+    }
+  }
+}
