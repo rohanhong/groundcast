@@ -4,7 +4,7 @@ Every file in this folder is drawn by `src/groundcast/icon.py`. Do not edit
 them by hand: change the drawing there, then run `python -m groundcast.icon`
 from the repository root, which also rewrites the web app's icons and the
 README banners. A test fails when a committed file differs from the drawing.
-The one PNG, `social-preview.png`, is rendered from its SVG with resvg-py
+The one PNG, `png/social/social-preview-dark.png`, is rendered from its SVG with resvg-py
 (in the `dev` extra); it records the SVG's SHA-256 in a `Source-SHA256`
 text chunk, which the test compares, and the command exits non-zero when it
 is stale and resvg-py is missing.
@@ -33,23 +33,27 @@ favicon use it at 24 px and below, the large drawing above.
 
 | File | Use |
 | --- | --- |
-| `mark.svg` | The app icon: the mark on its tile. Any size above 24 px. |
-| `mark-small.svg` | The app icon at 24 px and below. |
-| `glyph-on-light.svg`, `glyph-on-dark.svg` | The mark without its tile, for a light or dark ground. |
-| `wordmark-on-light.svg`, `wordmark-on-dark.svg` | The name alone. |
-| `lockup-on-light.svg`, `lockup-on-dark.svg` | Icon beside the name; the default signature. |
-| `lockup-stacked-on-light.svg`, `lockup-stacked-on-dark.svg` | Icon above the name, for square spaces. |
-| `social-preview.svg` | 1280 x 640 link preview card. |
-| `social-preview.png` | The same card as PNG, for GitHub's social preview. |
+| `svg/mark/mark-light.svg`, `mark-dark.svg` | The mark without its tile, for a light or dark ground. |
+| `svg/wordmark/wordmark-light.svg`, `wordmark-dark.svg` | The name alone. |
+| `svg/lockup/lockup-horizontal-light.svg`, `lockup-horizontal-dark.svg` | Icon beside the name; the default signature. |
+| `svg/lockup/lockup-stacked-light.svg`, `lockup-stacked-dark.svg` | Icon above the name, for square spaces. |
+| `svg/icon/app-icon-light.svg` | The app icon: the mark on its tile, on any ground. Any size above 24 px. |
+| `svg/icon/favicon.svg` | The app icon at 24 px and below; the tile reads on light and dark tabs alike. |
+| `svg/banner/banner-light.svg`, `banner-dark.svg` | The README header: the icon beside the name and the tagline. |
+| `svg/social/social-preview-dark.svg` | 1280 x 640 link preview card, on the teal ground. |
+| `png/social/social-preview-dark.png` | The same card as PNG, for GitHub's social preview. |
+
+`light` and `dark` name the ground a file is made for, not the artwork's own
+tone.
 
 Also drawn from the same source: `src/groundcast/web/static/favicon.svg`,
 `logo.svg`, and `wordmark.svg` (the sidebar paints it as a mask in the
-theme's colour), `.github/assets/banner-light.svg` and `banner-dark.svg`
-(the README header), and the PNG, ICO, and ICNS shortcut icons, which
+theme's colour), copies of `svg/banner/` in `.github/assets/` (the README
+header), and the PNG, ICO, and ICNS shortcut icons, which
 `groundcast shortcut` renders into the data directory.
 
 GitHub accepts only PNG, JPG, or GIF as a social preview and does not read
-it from the repository: upload `social-preview.png` in the repository's
+it from the repository: upload `png/social/social-preview-dark.png` in the repository's
 Settings, General, Social preview, again whenever it changes.
 
 ## Colour
@@ -87,8 +91,8 @@ artwork made with the font, not the font itself.
   icon and the lockups (the height of a capital, for the wordmark alone).
 - Minimum size: the icon at 16 px, the horizontal lockup at 120 px wide, the
   wordmark at 80 px wide.
-- Use the `-on-light` files on light grounds and the `-on-dark` files on
-  dark ones; on photographs or busy grounds use the icon on its tile.
+- Use the `-light` files on light grounds and the `-dark` files on dark
+  ones; on photographs or busy grounds use the icon on its tile.
 - Write the name as Groundcast, with a capital G.
 - Do not recolour, stretch, rotate, or outline the mark; do not add
   gradients, shadows, or glows; do not rearrange or respace a lockup; do

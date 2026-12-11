@@ -326,17 +326,19 @@ def write_icons(folder: Path) -> dict[str, Path]:
 
 # Committed files drawn here, by path from the repository root.
 BRAND_FILES: dict[str, Callable[[], str]] = {
-    "assets/brand/mark.svg": svg,
-    "assets/brand/mark-small.svg": lambda: svg(small=True),
-    "assets/brand/glyph-on-light.svg": lambda: glyph("light"),
-    "assets/brand/glyph-on-dark.svg": lambda: glyph("dark"),
-    "assets/brand/wordmark-on-light.svg": lambda: wordmark("light"),
-    "assets/brand/wordmark-on-dark.svg": lambda: wordmark("dark"),
-    "assets/brand/lockup-on-light.svg": lambda: lockup("light"),
-    "assets/brand/lockup-on-dark.svg": lambda: lockup("dark"),
-    "assets/brand/lockup-stacked-on-light.svg": lambda: lockup_stacked("light"),
-    "assets/brand/lockup-stacked-on-dark.svg": lambda: lockup_stacked("dark"),
-    "assets/brand/social-preview.svg": social_preview,
+    "assets/brand/svg/mark/mark-light.svg": lambda: glyph("light"),
+    "assets/brand/svg/mark/mark-dark.svg": lambda: glyph("dark"),
+    "assets/brand/svg/wordmark/wordmark-light.svg": lambda: wordmark("light"),
+    "assets/brand/svg/wordmark/wordmark-dark.svg": lambda: wordmark("dark"),
+    "assets/brand/svg/lockup/lockup-horizontal-light.svg": lambda: lockup("light"),
+    "assets/brand/svg/lockup/lockup-horizontal-dark.svg": lambda: lockup("dark"),
+    "assets/brand/svg/lockup/lockup-stacked-light.svg": lambda: lockup_stacked("light"),
+    "assets/brand/svg/lockup/lockup-stacked-dark.svg": lambda: lockup_stacked("dark"),
+    "assets/brand/svg/icon/app-icon-light.svg": svg,
+    "assets/brand/svg/icon/favicon.svg": lambda: svg(small=True),
+    "assets/brand/svg/banner/banner-light.svg": lambda: banner("light"),
+    "assets/brand/svg/banner/banner-dark.svg": lambda: banner("dark"),
+    "assets/brand/svg/social/social-preview-dark.svg": social_preview,
     "src/groundcast/web/static/favicon.svg": lambda: svg(small=True),
     "src/groundcast/web/static/logo.svg": svg,
     "src/groundcast/web/static/wordmark.svg": lambda: wordmark("light"),
@@ -360,7 +362,9 @@ def write_brand_files(root: Path) -> list[Path]:
 # Committed PNG renders of files in BRAND_FILES, for places that take no SVG (GitHub's social preview).
 # Each records the SHA-256 of its source in a tEXt chunk, so a test spots a stale render without
 # rendering; writing them needs resvg-py (the dev extra), since the text outlines are paths.
-RASTER_FILES: dict[str, str] = {"assets/brand/social-preview.png": "assets/brand/social-preview.svg"}
+RASTER_FILES: dict[str, str] = {
+    "assets/brand/png/social/social-preview-dark.png": "assets/brand/svg/social/social-preview-dark.svg",
+}
 SOURCE_KEY = b"Source-SHA256"
 
 
